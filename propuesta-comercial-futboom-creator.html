@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Comercial — Futboom Agency × FútbolIQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0D0D0D;
+    --green: #4AFF7A;
+    --white: #F0F0F0;
+    --grey: #666;
+    --border: rgba(255,255,255,0.08);
+    --card: rgba(255,255,255,0.04);
+  }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { max-width: 820px; margin: 0 auto; padding: 0 36px; }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0 64px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wordmark {
+    font-size: clamp(52px, 9vw, 80px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 28px;
+  }
+  .wordmark .iq { color: var(--green); }
+  .wordmark .x { color: var(--grey); font-weight: 400; margin: 0 20px; }
+
+  .cover-sub {
+    font-size: 18px;
+    color: rgba(240,240,240,0.55);
+    font-weight: 400;
+    max-width: 480px;
+    margin-bottom: 72px;
+    line-height: 1.5;
+  }
+
+  .cover-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+
+  .meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  .meta-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 72px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 28px;
+  }
+
+  h2 .g { color: var(--green); }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  p {
+    color: rgba(240,240,240,0.65);
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+  p:last-child { margin-bottom: 0; }
+  p strong { color: var(--white); font-weight: 600; }
+
+  /* FLYWHEEL */
+  .flywheel {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 36px 0;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .fw-step {
+    flex: 1;
+    min-width: 130px;
+    padding: 22px 16px;
+    background: var(--card);
+    border-right: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+  }
+  .fw-step:last-child { border-right: none; }
+
+  .fw-step::after {
+    content: '→';
+    position: absolute;
+    right: -11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--black);
+    padding: 0 3px;
+    z-index: 1;
+  }
+  .fw-step:last-child::after { display: none; }
+
+  .fw-n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+
+  .fw-t {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  /* CARDS 2-col */
+  .cards-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 3px;
+  }
+
+  .card.highlight {
+    border-color: rgba(74,255,122,0.25);
+    background: rgba(74,255,122,0.04);
+  }
+
+  /* PLAYER CARD */
+  .player-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    padding: 28px 32px;
+    border-radius: 3px;
+    margin-top: 32px;
+  }
+
+  .player-name {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .player-name span { color: var(--green); }
+
+  .player-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 20px;
+  }
+
+  .player-stats {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .pstat { display: flex; flex-direction: column; gap: 3px; }
+  .pstat-v { font-size: 16px; font-weight: 800; color: var(--green); line-height: 1; }
+  .pstat-l {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  /* REVENUE STREAMS */
+  .revenue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 32px;
+  }
+
+  .rev-item {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 20px;
+    align-items: start;
+    padding: 24px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  .rev-item.hero {
+    border-color: rgba(74,255,122,0.3);
+    background: rgba(74,255,122,0.04);
+  }
+
+  .rev-n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1;
+    padding-top: 2px;
+  }
+
+  .rev-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 5px;
+  }
+
+  .rev-desc {
+    font-size: 13px;
+    color: rgba(240,240,240,0.5);
+    line-height: 1.5;
+  }
+
+  .badge {
+    background: rgba(74,255,122,0.12);
+    border: 1px solid rgba(74,255,122,0.3);
+    color: var(--green);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    height: fit-content;
+    margin-top: 2px;
+  }
+
+  .badge.solid {
+    background: rgba(74,255,122,0.22);
+    border-color: var(--green);
+  }
+
+  /* TABLE */
+  .calc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0 8px;
+    font-size: 13px;
+  }
+
+  .calc-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .calc-table th:not(:first-child) { text-align: right; }
+
+  .calc-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    color: rgba(240,240,240,0.8);
+    font-weight: 500;
+  }
+  .calc-table td:not(:first-child) { text-align: right; }
+  .calc-table tr:hover td { background: var(--card); }
+
+  .calc-table .hl td {
+    background: rgba(74,255,122,0.06);
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--green); }
+
+  .calc-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--grey);
+    margin-bottom: 32px;
+  }
+
+  /* PULL QUOTE */
+  .pull {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    padding: 24px 28px;
+    margin: 32px 0 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.6;
+    border-radius: 2px;
+  }
+
+  /* VISION BLOCK */
+  .vision {
+    background: rgba(74,255,122,0.05);
+    border: 1px solid rgba(74,255,122,0.18);
+    padding: 32px;
+    border-radius: 3px;
+    margin-top: 32px;
+  }
+
+  .vision h3 {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 16px;
+  }
+
+  .vision p {
+    font-size: 15px;
+    color: rgba(240,240,240,0.75);
+    margin-bottom: 12px;
+  }
+  .vision p:last-child { margin-bottom: 0; }
+  .vision strong { color: var(--white); }
+
+  /* STEPS */
+  .steps {
+    counter-reset: s;
+    list-style: none;
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .steps li {
+    counter-increment: s;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  .steps li::before {
+    content: counter(s, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    text-align: center;
+  }
+
+  .step-t { font-size: 14px; font-weight: 700; color: var(--white); }
+  .step-s { font-size: 12px; color: var(--grey); margin-top: 2px; }
+
+  /* CTA */
+  .cta-section {
+    padding: 80px 0;
+    text-align: center;
+  }
+
+  .cta-section h2 { margin-bottom: 16px; }
+
+  .cta-section p {
+    max-width: 400px;
+    margin: 0 auto 36px;
+    font-size: 15px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--green);
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 36px;
+    border-radius: 2px;
+  }
+
+  /* FOOTER */
+  .foot {
+    border-top: 1px solid var(--border);
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  .foot .fg { color: var(--green); }
+  .foot .fw { color: var(--white); }
+
+  /* RESPONSIVE */
+  @media (max-width: 580px) {
+    .page { padding: 0 20px; }
+    .cards-2 { grid-template-columns: 1fr; }
+    .fw-step { min-width: 110px; padding: 18px 12px; }
+    .rev-item { grid-template-columns: 36px 1fr; }
+    .rev-item .badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── COVER ── -->
+<div class="page">
+  <div class="cover">
+    <div class="wordmark">
+      <span>FÚTBOL</span><span class="iq">IQ</span>
+      <span class="x">×</span>
+      <span>FUTBOOM</span>
+      <span class="x">×</span>
+      <span>Valen Scarsini</span>
+    </div>
+
+    <p class="cover-sub">
+      Una colaboración estratégica entre la primera comunidad de IA + Fútbol en español y el creador que tiene la audiencia que el mundo del fútbol ya busca.
+    </p>
+
+    <div class="cover-meta">
+      <div class="meta-item">
+        <span class="meta-label">Agencia</span>
+        <span class="meta-value">Futboom Agency</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Licencia</span>
+        <span class="meta-value">FIFA Licensed</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Base</span>
+        <span class="meta-value">Berlín, Alemania · LATAM</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Fecha</span>
+        <span class="meta-value">Junio 2026</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 01: EL ACUERDO ── -->
+<div class="page">
+  <div class="section">
+    <div class="section-label">El Acuerdo</div>
+    <h2>No es una colaboración.<br>Es un <span class="g">activo financiero.</span></h2>
+
+    <p>Tu audiencia + la narrativa de un jugador colombiano en Bayern + la primera comunidad IA·Fútbol en español = <strong>cuatro fuentes de ingreso que crecen mientras sigues haciendo lo que ya haces.</strong></p>
+
+    <div class="flywheel">
+      <div class="fw-step">
+        <div class="fw-n">01</div>
+        <div class="fw-t">Historia del jugador colombiano</div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-n">02</div>
+        <div class="fw-t">Tu audiencia amplifica</div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-n">03</div>
+        <div class="fw-t">Marcas se interesan orgánicamente</div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-n">04</div>
+        <div class="fw-t">Comunidad FútbolIQ crece</div>
+      </div>
+      <div class="fw-step">
+        <div class="fw-n">05</div>
+        <div class="fw-t">Ingreso recurrente para ti</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 02: EL RESPALDO REAL ── -->
+<div class="page">
+  <div class="section">
+    <div class="section-label">El Respaldo Real</div>
+    <h2>No somos una agencia<br>de <span class="g">contenido más.</span></h2>
+
+    <p>Futboom opera con jugadores reales en el sistema profesional europeo. No hacemos marketing desde afuera del fútbol — estamos dentro. Y FútbolIQ es el ecosistema que conecta ese mundo con la audiencia hispanohablante que nadie más está capturando.</p>
+
+    <div class="cards-2">
+      <div class="card">
+        <h3>Licencia FIFA</h3>
+        <p>Credenciales que los medios independientes no tienen. Acceso directo a narrativas, contratos y operaciones dentro de la industria.</p>
+      </div>
+      <div class="card highlight">
+        <h3>FÚTBOL<span style="color:var(--green)">IQ</span> + Marketplace</h3>
+        <p>La primera comunidad en español de IA + Fútbol. Conecta a personas que aprenden IA con tareas, encargos y oportunidades reales dentro de clubes y agencias de la industria.</p>
+      </div>
+      <div class="card">
+        <h3>Más jugadores. Más narrativas.</h3>
+        <p>Juan David es el primer capítulo. En pipeline: jóvenes promesas en <strong>Atlético Nacional</strong>, <strong>MVV Maastricht</strong> y otros clubes europeos. El acceso crece con cada firma.</p>
+      </div>
+      <div class="card highlight">
+        <h3>Visión: tokenización para la comunidad</h3>
+        <p>Tokenización del mecanismo de solidaridad FIFA y derechos de imagen — para que la comunidad participe del éxito económico real de los jugadores que sigue.</p>
+      </div>
+    </div>
+
+    <!-- JUAN DAVID -->
+    <div class="player-card">
+      <div class="player-name">Juan David Posada <span>Maldonado</span></div>
+      <div class="player-role">Jugador colombiano · Berlín, Alemania · Representado por Futboom Agency</div>
+      <p>El primer proof of record. Juan David está en el programa <strong>World Squad del FC Bayern Munich</strong> — el entorno de desarrollo más reconocido del fútbol mundial. Su historia sucede ahora mismo, protagonizada por un colombiano, y <strong>nadie más tiene acceso a ella.</strong></p>
+      <div class="player-stats">
+        <div class="pstat">
+          <span class="pstat-v">Bayern</span>
+          <span class="pstat-l">World Squad Program</span>
+        </div>
+        <div class="pstat">
+          <span class="pstat-v">Berlín</span>
+          <span class="pstat-l">Base actual</span>
+        </div>
+        <div class="pstat">
+          <span class="pstat-v">🇨🇴</span>
+          <span class="pstat-l">Colombia</span>
+        </div>
+        <div class="pstat">
+          <span class="pstat-v">Exclusivo</span>
+          <span class="pstat-l">Solo vía Futboom</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 03: PROPUESTA ECONÓMICA ── -->
+<div class="page">
+  <div class="section">
+    <div class="section-label">La Propuesta Económica</div>
+    <h2>Cuatro fuentes.<br><span class="g">Un solo contrato.</span></h2>
+
+    <p>No es un patrocinio puntual. Es un modelo de co-participación diseñado para que tu ingreso escale con el crecimiento del jugador y de la comunidad.</p>
+
+    <div class="revenue-list">
+
+      <div class="rev-item">
+        <div class="rev-n">01</div>
+        <div>
+          <div class="rev-title">Valor Publicitario del Contenido</div>
+          <p class="rev-desc">Por cada pieza de contenido producida en colaboración con Futboom o Juan David, recibes tu tarifa publicitaria habitual.</p>
+        </div>
+        <div class="badge">TU TARIFA</div>
+      </div>
+
+      <div class="rev-item">
+        <div class="rev-n">02</div>
+        <div>
+          <div class="rev-title">Participación en Transferencia Futura</div>
+          <p class="rev-desc">Si Juan David firma contrato profesional o es transferido, recibes un porcentaje del fee. La narrativa que construimos juntos aumenta su valor de mercado — y ese valor tiene precio real.</p>
+        </div>
+        <div class="badge">% TRANSFER</div>
+      </div>
+
+      <div class="rev-item">
+        <div class="rev-n">03</div>
+        <div>
+          <div class="rev-title">Participación en Brand Deals del Jugador</div>
+          <p class="rev-desc">Los brand deals cerrados gracias a la atención generada desde tu plataforma te dan derecho a comisión. Cuanto más crece su perfil, más valen esos deals.</p>
+        </div>
+        <div class="badge">% BRAND DEALS</div>
+      </div>
+
+      <div class="rev-item hero">
+        <div class="rev-n">04</div>
+        <div>
+          <div class="rev-title">60% Comisión Recurrente · De Por Vida</div>
+          <p class="rev-desc">Por cada miembro de FútbolIQ que entre a través de tu referido, recibes el <strong style="color:var(--green)">60% de su suscripción mensual, de por vida, mientras siga inscrito.</strong> Sin tope de referidos.<br><br>
+          Tiers activos: <strong style="color:var(--white)">1€/mes</strong> · <strong style="color:var(--white)">5€/mes</strong> · <strong style="color:var(--white)">9€/mes</strong><br><br>
+          <strong style="color:var(--white)">100% transparente.</strong> Valen tiene acceso a su propia cuenta en Skool con estadísticas, afiliados e ingresos en tiempo real. El pago lo recibe directamente de Skool — sin intermediarios, sin complicaciones. Él comparte con su comunidad su propio link de afiliado.</p>
+        </div>
+        <div class="badge solid">60% RECURRENTE</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── 04: LOS NÚMEROS ── -->
+<div class="page">
+  <div class="section">
+    <div class="section-label">Los Números</div>
+    <h2>¿Cuánto vale esto<br><span class="g">en euros al mes?</span></h2>
+
+    <p>Comisión del 60% sobre suscripciones recurrentes. Tiers: 1€ · 5€ · 9€/mes.</p>
+
+    <table class="calc-table">
+      <thead>
+        <tr>
+          <th>Miembros referidos</th>
+          <th>@1€/mes</th>
+          <th>@5€/mes</th>
+          <th>@9€/mes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>100</strong></td>
+          <td>60€/mes</td>
+          <td>300€/mes</td>
+          <td>540€/mes</td>
+        </tr>
+        <tr>
+          <td><strong>500</strong></td>
+          <td>300€/mes</td>
+          <td>1.500€/mes</td>
+          <td class="mono">2.700€/mes</td>
+        </tr>
+        <tr class="hl">
+          <td><strong>1.000</strong></td>
+          <td>600€/mes</td>
+          <td class="mono">3.000€/mes</td>
+          <td class="mono">5.400€/mes</td>
+        </tr>
+        <tr class="hl">
+          <td><strong>5.000</strong></td>
+          <td>3.000€/mes</td>
+          <td class="mono">15.000€/mes</td>
+          <td class="mono">27.000€/mes</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="calc-note">* 60% sobre suscripción mensual · Sin tope de referidos · De por vida mientras el usuario siga inscrito</p>
+
+    <div class="pull">
+      Un creador con 1M de seguidores que convierte el <strong>0,5% de su audiencia</strong> (5.000 personas) al tier de 9€ genera <strong>27.000€/mes recurrentes</strong> — más las tres fuentes adicionales de esta propuesta.
+    </div>
+  </div>
+</div>
+
+<!-- ── 05: VISIÓN ── -->
+<div class="page">
+  <div class="section">
+    <div class="section-label">La Visión</div>
+    <h2>En lo que estás<br><span class="g">entrando como fundador.</span></h2>
+
+    <p>FútbolIQ es el lanzamiento. Lo que viene es la democratización real del fútbol:</p>
+
+    <div class="vision">
+      <h3>2027 — Tokenización para la comunidad</h3>
+      <p>Futboom trabaja hacia la <strong>tokenización del mecanismo de solidaridad FIFA y derechos de imagen</strong> de sus jugadores representados.</p>
+      <p>Esto permite a la comunidad de FútbolIQ participar directamente del éxito económico de los atletas que sigue — Juan David, los jugadores en Atlético Nacional, en MVV Maastricht, y los que vienen.</p>
+      <p><strong>El marketplace de IA</strong> conectará a creadores, periodistas, scouts y agentes con clubes y agencias a través de encargos generados con inteligencia artificial. El acceso que siempre estuvo reservado para los de adentro — abierto.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── 06: PRÓXIMOS PASOS ── -->
+<div class="page">
+  <div class="section">
+    <div class="section-label">Próximos Pasos</div>
+    <h2>Tres pasos para<br><span class="g">activar el deal.</span></h2>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <div class="step-t">Reunión de 30 minutos</div>
+          <div class="step-s">Validamos porcentajes en transfers y brand deals, y el calendario de contenido para el Mundial 2026</div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-t">Contrato de colaboración estratégica</div>
+          <div class="step-s">Define las 4 fuentes de ingreso y condiciones exclusivas. Revisable por tu equipo legal</div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <div class="step-t">Lanzamiento coordinado</div>
+          <div class="step-s">Activamos tu whitelist, primer drop de contenido con Juan David, y tu link de afiliado al 60%</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<!-- ── CTA FINAL ── -->
+<div class="page">
+  <div class="cta-section">
+    <div class="section-label" style="text-align:center; margin-bottom:20px;">La ventana más grande en 4 años</div>
+    <h2>El Mundial 2026<br><span class="g">empezó.</span></h2>
+    <p>La atención del mundo hispanohablante en el fútbol durante 38 días. La narrativa del jugador colombiano en Bayern lista para amplificarse. La primera comunidad IA·Fútbol en español abriendo ahora.</p>
+    <a class="cta-btn" href="https://skool.com/futboliq">skool.com/futboliq</a>
+  </div>
+
+  <div class="foot">
+    <span><span class="fg">FÚTBOL</span><span class="fw">IQ</span></span>
+    <span>POWERED BY FUTBOOM AGENCY · FIFA LICENSED</span>
+    <span class="fw">Junio 2026</span>
+  </div>
+</div>
+
+</body>
+</html>
